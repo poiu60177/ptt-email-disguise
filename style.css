@@ -1,0 +1,312 @@
+/* ===== PTT Email Disguise ===== */
+
+/* ===== EMAIL APP SHELL ===== */
+#ptt-email-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 左側欄 */
+#ptt-sidebar {
+  width: 256px;
+  min-width: 256px;
+  background: #f6f8fc;
+  padding: 8px 0;
+  overflow-y: auto;
+  border-right: none;
+}
+
+#ptt-compose-btn {
+  margin: 8px 16px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: none;
+  border-radius: 16px;
+  padding: 16px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #202124;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.14);
+  transition: box-shadow 0.2s;
+  width: calc(100% - 32px);
+}
+#ptt-compose-btn:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+#ptt-compose-btn svg {
+  flex-shrink: 0;
+}
+
+.ptt-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px;
+  height: 32px;
+  border-radius: 0 16px 16px 0;
+  font-size: 14px;
+  color: #202124;
+  cursor: pointer;
+  margin-right: 16px;
+  font-weight: 500;
+}
+.ptt-nav-item.active {
+  background: #d3e3fd;
+  font-weight: 700;
+}
+.ptt-nav-item:hover:not(.active) {
+  background: #e8eaed;
+}
+.ptt-nav-badge {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: #202124;
+}
+
+/* ===== 主內容區 ===== */
+#ptt-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border-radius: 16px;
+  margin: 8px 16px 8px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* 搜尋列 */
+#ptt-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f6f8fc;
+  border-radius: 16px;
+  margin: 8px 16px;
+}
+
+#ptt-search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #eaf1fb;
+  border-radius: 24px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #202124;
+}
+
+/* 郵件列表標頭 */
+#ptt-list-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e8eaed;
+  height: 48px;
+  font-size: 12px;
+  color: #5f6368;
+}
+
+.ptt-tab {
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f6368;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.ptt-tab.active {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+}
+
+/* ===== 郵件列表 ===== */
+#ptt-email-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.ptt-email-row {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 52px;
+  border-bottom: 1px solid #f1f3f4;
+  cursor: pointer;
+  font-size: 14px;
+  position: relative;
+  transition: box-shadow 0.1s;
+}
+.ptt-email-row:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  z-index: 1;
+}
+.ptt-email-row.unread {
+  background: white;
+  font-weight: 700;
+}
+.ptt-email-row.read {
+  background: white;
+  font-weight: 400;
+  color: #5f6368;
+}
+
+.ptt-email-row.unread .ptt-sender,
+.ptt-email-row.unread .ptt-subject {
+  color: #202124;
+  font-weight: 700;
+}
+.ptt-email-row.read .ptt-sender,
+.ptt-email-row.read .ptt-subject {
+  color: #5f6368;
+  font-weight: 400;
+}
+
+.ptt-star {
+  color: #f4b400;
+  margin-right: 8px;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.ptt-star.empty { color: #c0c0c0; }
+
+.ptt-sender {
+  width: 180px;
+  min-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ptt-snippet {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #5f6368;
+  font-weight: 400;
+  padding: 0 16px;
+}
+.ptt-snippet .ptt-subject-inline {
+  color: #202124;
+}
+
+.ptt-date {
+  font-size: 12px;
+  color: #5f6368;
+  min-width: 60px;
+  text-align: right;
+}
+
+/* 推文數 badge */
+.ptt-push-count {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 8px;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.ptt-push-hot { background: #fce8e6; color: #c5221f; }
+.ptt-push-normal { background: #e6f4ea; color: #137333; }
+.ptt-push-boo { background: #f1f3f4; color: #5f6368; }
+
+/* 隱藏原始 PTT 元素 */
+#main-container,
+.r-list-container,
+.bbs-screen,
+#global-container {
+  /* overridden by JS */
+}
+
+/* ===== 文章內容頁 ===== */
+#ptt-article-view {
+  padding: 24px 32px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#ptt-article-header {
+  border-bottom: 1px solid #e8eaed;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+#ptt-article-title {
+  font-size: 22px;
+  font-weight: 400;
+  color: #202124;
+  margin: 0 0 8px;
+}
+
+.ptt-article-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #5f6368;
+  margin-top: 8px;
+}
+
+.ptt-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+#ptt-article-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #202124;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+}
+
+/* 推文區塊 */
+.ptt-comment-section {
+  margin-top: 32px;
+  border-top: 1px solid #e8eaed;
+  padding-top: 16px;
+}
+.ptt-comment {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.ptt-comment-push { color: #1a73e8; font-weight: 700; }
+.ptt-comment-boo { color: #d93025; font-weight: 700; }
+.ptt-comment-neutral { color: #5f6368; font-weight: 700; }
+
+/* 返回按鈕 */
+#ptt-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #5f6368;
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-radius: 4px;
+}
+#ptt-back-btn:hover { background: #f1f3f4; }
+

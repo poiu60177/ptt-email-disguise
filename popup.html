@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 260px;
+    font-family: 'Google Sans', Roboto, Arial, sans-serif;
+    font-size: 13px;
+    color: #202124;
+    background: #fff;
+    transition: background 0.2s, color 0.2s;
+  }
+  body.dark {
+    background: #1f1f1f;
+    color: #e8eaed;
+  }
+
+  .header {
+    background: #1a73e8;
+    color: white;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .section {
+    padding: 8px 0;
+    border-bottom: 1px solid #e8eaed;
+  }
+  body.dark .section { border-color: #3c3c3c; }
+  .section:last-child { border-bottom: none; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .row-icon { font-size: 18px; flex-shrink: 0; }
+
+  .row-text { flex: 1; }
+  .row-label { font-weight: 500; font-size: 13px; }
+  .row-desc { font-size: 11px; color: #5f6368; margin-top: 2px; }
+  body.dark .row-desc { color: #9aa0a6; }
+
+  /* Toggle Switch */
+  .toggle {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 11px;
+    background: #ccc;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle input:checked + .toggle-track { background: #1a73e8; }
+  body.dark .toggle-track { background: #5f6368; }
+  body.dark .toggle input:checked + .toggle-track { background: #4285f4; }
+  .toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+    pointer-events: none;
+  }
+  .toggle input:checked ~ .toggle-thumb { transform: translateX(18px); }
+
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #34a853;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .status-dot.off { background: #ea4335; }
+
+  .footer {
+    padding: 8px 16px 10px;
+    font-size: 11px;
+    color: #9aa0a6;
+    background: transparent;
+  }
+</style>
+</head>
+<body>
+  <div class="header">✉️ PTT Email Mode</div>
+
+  <div class="section">
+    <div class="row">
+      <span class="row-icon">🔌</span>
+      <div class="row-text">
+        <div class="row-label">外掛開關</div>
+        <div class="row-desc" id="plugin-desc">偽裝模式已啟用</div>
+      </div>
+      <div class="status-dot" id="status-dot"></div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-plugin" checked>
+        <div class="toggle-track"></div>
+        <div class="toggle-thumb"></div>
+      </label>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="row">
+      <span class="row-icon">🌙</span>
+      <div class="row-text">
+        <div class="row-label">夜間模式</div>
+        <div class="row-desc">深色背景，護眼加班用</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-dark">
+        <div class="toggle-track"></div>
+        <div class="toggle-thumb"></div>
+      </label>
+    </div>
+  </div>
+
+  <div class="footer">僅適用於 ptt.cc/bbs/* 頁面 &nbsp;·&nbsp; 切換後重新整理生效</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
