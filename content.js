@@ -302,7 +302,7 @@
 
     if (isIndex) {
       main.innerHTML = `
-        <div style="display:flex;align-items:center;gap:8px;padding:8px 16px;background:#f6f8fc;">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 16px;">
           <div id="ptt-search-box">
             <svg width="20" height="20" fill="none" stroke="#5f6368" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>

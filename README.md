@@ -4,8 +4,6 @@
 
 > 上班偷看 PTT 的安心神器。老闆走過來？看起來只是在收信。😏
 
-![screenshot placeholder](docs/screenshot.png)
-
 ---
 
 ## 功能
@@ -31,7 +29,6 @@ git clone https://github.com/your-username/ptt-email-disguise.git
 4. 點擊**載入未封裝項目**，選擇 `ptt-email-disguise` 資料夾
 5. 前往任意 PTT 看板頁面，例如：
    - https://www.ptt.cc/bbs/Stock/index.html
-   - https://www.ptt.cc/bbs/Gossiping/index.html
 
 ---
 
